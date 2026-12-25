@@ -50,6 +50,25 @@
     .nav-links a:hover { opacity: 1; }
     .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 1px; background: var(--rose); transition: width .25s var(--ease); }
     .nav-links a:hover::after { width: 100%; }
+    .nav-item { position: relative; display: flex; align-items: center; }
+    .nav-drop-toggle { display: inline-flex; align-items: center; gap: 7px; }
+    .nav-chev { width: 9px; height: 6px; transition: transform .25s var(--ease); }
+    .nav-item:hover .nav-chev { transform: rotate(180deg); }
+    .nav-dropdown-menu {
+      position: absolute; top: 100%; left: -22px; min-width: 228px; padding: 12px 0;
+      background: var(--white); color: var(--ink); border: 1px solid var(--hairline); box-shadow: var(--shadow);
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      transition: opacity .22s var(--ease), transform .22s var(--ease), visibility .22s; z-index: 1002;
+    }
+    .nav-dropdown-menu::before { content: ''; position: absolute; top: -30px; left: 0; right: 0; height: 30px; }
+    .nav-item:hover .nav-dropdown-menu, .nav-item:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-dropdown-menu a {
+      display: block; padding: 10px 24px; opacity: 1; font-size: 12px; font-weight: 500;
+      letter-spacing: .06em; text-transform: none; white-space: nowrap;
+      transition: background .2s var(--ease), color .2s var(--ease);
+    }
+    .nav-dropdown-menu a::after { display: none; }
+    .nav-dropdown-menu a:hover { background: var(--cream-dark); color: var(--rose); opacity: 1; }
     .nav-cta .btn { padding: 12px 22px; font-size: 11px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 15px 30px; transition: all .25s var(--ease); border: 1px solid transparent; }
     .btn-gold { background: var(--gold); color: var(--white); }
@@ -149,6 +168,13 @@
       .nav-links.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
       .nav-links a { opacity: 1; padding: 15px 2px; font-size: 15px; color: var(--ink); border-bottom: 1px solid var(--hairline); }
       .nav-links a::after { display: none; }
+      .nav-item { display: block; }
+      .nav-chev { display: none; }
+      .nav-dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; min-width: 0; padding: 0 0 0 16px; margin: 0; background: none; border: 0; box-shadow: none; transition: none; }
+      .nav-dropdown-menu::before { display: none; }
+      .nav-dropdown-menu a { padding: 11px 2px; font-size: 13.5px; letter-spacing: .02em; border-bottom: 1px solid var(--hairline); color: var(--muted); }
+      .nav-dropdown-menu a:last-child { border-bottom: 0; }
+      .nav-dropdown-menu a:hover { background: none; color: var(--rose); }
       .nav-cta .btn { width: auto; padding: 11px 18px; font-size: 11px; }
       .detail-grid { grid-template-columns: 1fr; gap: 36px; }
       .detail { padding: 32px 0 72px; }
@@ -170,9 +196,17 @@
     <div class="container nav-inner">
       <a href="index.html" class="logo">CHENGHUI <span>Beauty</span></a>
       <div class="nav-links">
-        <a href="index.html#products">Products</a>
-        <a href="index.html#products" data-jump-filter="fragrance">Fragrance</a>
-        <a href="index.html#services">OEM & ODM</a>
+        <div class="nav-item nav-dropdown">
+          <a href="products.html" class="nav-drop-toggle">Products <svg class="nav-chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+          <div class="nav-dropdown-menu">
+            <a href="products.html">All Products</a>
+            <a href="products.html?cat=brushes">Makeup Brushes</a>
+            <a href="products.html?cat=mirrors">Beauty Mirrors</a>
+            <a href="products.html?cat=color">Color Cosmetics</a>
+            <a href="products.html?cat=fragrance">Fragrance</a>
+          </div>
+        </div>
+        <a href="index.html#services">OEM &amp; ODM</a>
         <a href="index.html#why">Why Us</a>
         <a href="index.html#inquiry">Inquiry</a>
       </div>
@@ -183,7 +217,7 @@
 
   <div class="breadcrumb">
     <div class="container">
-      <a href="index.html">Home</a><span>/</span><a href="index.html#products">Products</a><span>/</span><a href="index.html#products" data-jump-filter="fragrance">Fragrance</a><span>/</span><strong id="crumbName">Product</strong>
+      <a href="index.html">Home</a><span>/</span><a href="products.html">Products</a><span>/</span><a href="products.html?cat=fragrance" id="crumbCat">Fragrance</a><span>/</span><strong id="crumbName">Product</strong>
     </div>
   </div>
 
@@ -250,12 +284,16 @@
 
   <script src="products.js"></script>
   <script>
-    const list = window.FRAGRANCE_PRODUCTS || [];
+    const list = window.PRODUCTS || window.FRAGRANCE_PRODUCTS || [];
     const params = new URLSearchParams(location.search);
     const id = params.get('id') || list[0].id;
     const p = list.find(x => x.id === id) || list[0];
+    const CAT_LABELS = { brushes:'Makeup Brushes', mirrors:'Beauty Mirrors', color:'Color Cosmetics', fragrance:'Fragrance' };
     document.title = p.name + ' | CHENGHUI BEAUTY';
     document.getElementById('crumbName').textContent = p.name;
+    const crumbCat = document.getElementById('crumbCat');
+    crumbCat.textContent = CAT_LABELS[p.cat] || 'Products';
+    crumbCat.href = 'products.html?cat=' + encodeURIComponent(p.cat || 'all');
     document.getElementById('dTag').textContent = p.tag;
     document.getElementById('dName').textContent = p.name;
     document.getElementById('dLead').textContent = p.lead;
@@ -284,7 +322,10 @@
     });
 
     const relatedGrid = document.getElementById('relatedGrid');
-    list.filter(x => x.id !== p.id).slice(0,4).forEach(r => {
+    const others = list.filter(x => x.id !== p.id);
+    const sameCat = others.filter(x => x.cat === p.cat);
+    const related = sameCat.concat(others.filter(x => x.cat !== p.cat)).slice(0,4);
+    related.forEach(r => {
       const url = 'product.html?id=' + encodeURIComponent(r.id);
       const card = document.createElement('a');
       card.className = 'rel-card'; card.href = url;
@@ -309,10 +350,6 @@
       menuToggle.addEventListener('click', () => { const open = navLinks.classList.toggle('open'); menuToggle.setAttribute('aria-expanded', open ? 'true':'false'); menuToggle.innerHTML = open ? ICON_CLOSE : ICON_MENU; });
       navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
     }
-    // Fragrance jump links point home with filter applied
-    document.querySelectorAll('[data-jump-filter]').forEach(el => {
-      el.addEventListener('click', () => { try { sessionStorage.setItem('jumpFilter', el.dataset.jumpFilter); } catch(e) {} });
-    });
   </script>
 </body>
 </html>

@@ -255,6 +255,7 @@
     }
     .cat-card {
       position: relative;
+      display: block;
       aspect-ratio: 3/4;
       overflow: hidden;
       cursor: pointer;
@@ -701,11 +702,11 @@
         <div class="nav-item nav-dropdown">
           <a href="#products" class="nav-drop-toggle">Products <svg class="nav-chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
           <div class="nav-dropdown-menu">
-            <a href="#products" data-jump-filter="all">All Products</a>
-            <a href="#products" data-jump-filter="brushes">Makeup Brushes</a>
-            <a href="#products" data-jump-filter="mirrors">Beauty Mirrors</a>
-            <a href="#products" data-jump-filter="color">Color Cosmetics</a>
-            <a href="#products" data-jump-filter="fragrance">Fragrance</a>
+            <a href="products.html">All Products</a>
+            <a href="products.html?cat=brushes">Makeup Brushes</a>
+            <a href="products.html?cat=mirrors">Beauty Mirrors</a>
+            <a href="products.html?cat=color">Color Cosmetics</a>
+            <a href="products.html?cat=fragrance">Fragrance</a>
           </div>
         </div>
         <a href="#services">OEM &amp; ODM</a>
@@ -727,7 +728,7 @@
       <h1>Where <em>beautiful</em> looks begin.</h1>
       <p class="hero-lead">Private-label makeup brushes, LED mirrors, color cosmetics and signature fragrances for beauty brands, salons and retailers. Designed in-house, manufactured at scale, delivered worldwide.</p>
       <div class="hero-actions">
-        <a href="#products" class="btn btn-gold">Explore the Collection</a>
+        <a href="products.html" class="btn btn-gold">Explore the Collection</a>
         <a href="#inquiry" class="btn btn-outline">Request a Quote</a>
       </div>
     </div>
@@ -762,168 +763,53 @@
         <p class="section-sub">Designed to feel premium on the shelf, perform beautifully in use, and ship efficiently to your warehouse.</p>
       </div>
       <div class="cat-grid">
-        <div class="cat-card">
+        <a class="cat-card" href="products.html?cat=brushes">
           <img src="images/brushes.jpg" alt="Makeup Brushes" />
           <div class="cat-card-overlay">
             <h3>Brushes</h3>
             <p>Vegan, professional-grade bristles with custom handles and ferrules.</p>
             <span class="cat-link">View Collection <svg width="14" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5h11M9 2l3 3-3 3"/></svg></span>
           </div>
-        </div>
-        <div class="cat-card">
+        </a>
+        <a class="cat-card" href="products.html?cat=mirrors">
           <img src="images/mirror.jpg" alt="LED Makeup Mirrors" />
           <div class="cat-card-overlay">
             <h3>Mirrors</h3>
             <p>LED vanity and portable mirrors with custom logos and packaging.</p>
             <span class="cat-link">View Collection <svg width="14" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5h11M9 2l3 3-3 3"/></svg></span>
           </div>
-        </div>
-        <div class="cat-card">
+        </a>
+        <a class="cat-card" href="products.html?cat=color">
           <img src="images/cosmetics.jpg" alt="Color Cosmetics" />
           <div class="cat-card-overlay">
             <h3>Color</h3>
             <p>Lip, eye and face formulas developed for your market and regulations.</p>
             <span class="cat-link">View Collection <svg width="14" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5h11M9 2l3 3-3 3"/></svg></span>
           </div>
-        </div>
-        <div class="cat-card" data-jump-filter="fragrance">
+        </a>
+        <a class="cat-card" href="products.html?cat=fragrance">
           <img src="images/products/ladies-perfume-gift-set-1.jpg" alt="Fragrance" />
           <div class="cat-card-overlay">
             <h3>Fragrance</h3>
             <p>Reed diffusers, perfumes, body mists and car scents with private-label packaging.</p>
             <span class="cat-link">View Collection <svg width="14" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5h11M9 2l3 3-3 3"/></svg></span>
           </div>
-        </div>
+        </a>
       </div>
     </div>
   </section>
 
   <section class="products" id="products">
     <div class="container">
-      <div class="section-head">
-        <div class="section-eyebrow">Wholesale Catalog</div>
-        <h2 class="section-title">Best-selling tools &amp; scents, ready for your label.</h2>
-        <p class="section-sub">Browse reference styles across makeup tools and fragrance. All designs support private label, custom scent and packaging; request a quote for pricing and MOQ.</p>
+      <div class="section-head" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;">
+        <div>
+          <div class="section-eyebrow">Featured Selection</div>
+          <h2 class="section-title">A closer look at what we make.</h2>
+          <p class="section-sub">A curated preview across makeup tools and fragrance. Explore the full catalog by category for the complete range.</p>
+        </div>
+        <a href="products.html" class="btn btn-outline-dark">View All Products <svg width="14" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5h11M9 2l3 3-3 3"/></svg></a>
       </div>
-
-      <div class="filter-bar">
-        <button class="filter-pill active" data-filter="all">All</button>
-        <button class="filter-pill" data-filter="brushes">Brushes</button>
-        <button class="filter-pill" data-filter="mirrors">Mirrors</button>
-        <button class="filter-pill" data-filter="color">Color</button>
-        <button class="filter-pill" data-filter="fragrance">Fragrance</button>
-      </div>
-
-      <div class="product-grid">
-        <div class="product-card" data-cat="brushes">
-          <div class="product-img"><img src="images/brushes.jpg" alt="Rose-Gold 10-Piece Brush Set" /></div>
-          <div class="product-body">
-            <div class="product-tag">Brushes</div>
-            <h3 class="product-name">Rose-Gold 10-Piece Set</h3>
-            <div class="product-meta">Pricing &amp; MOQ upon inquiry</div>
-            <div class="product-swatches">
-              <span class="swatch" style="background:#C2A06B"></span>
-              <span class="swatch" style="background:#B76E79"></span>
-              <span class="swatch" style="background:#3E3026"></span>
-            </div>
-            <div class="product-actions">
-              <a href="https://wa.me/8618869909808?text=Hi%20CHENGHUI%2C%20I%20am%20interested%20in%20Rose-Gold%2010-Piece%20Brush%20Set.%20Please%20send%20details." target="_blank" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.34A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.92 7.15l-1.2 5.66c-.1.44-.36.55-.74.34l-2.04-1.35-1.1 1.06c-.12.12-.25.22-.49.22l.17-2.4 3.77-3.4c.16-.15-.04-.23-.25-.08l-4.66 2.94-2-.63c-.44-.13-.45-.43.09-.64l7.86-3.04c.36-.13.68.09.53.62z"/></svg> WhatsApp</a>
-              <button class="btn btn-outline-dark quote-btn" data-product="Rose-Gold 10-Piece Set">Quote</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card" data-cat="mirrors">
-          <div class="product-img"><img src="images/mirror.jpg" alt="LED Ring Vanity Mirror" /></div>
-          <div class="product-body">
-            <div class="product-tag">Mirrors</div>
-            <h3 class="product-name">LED Ring Vanity Mirror</h3>
-            <div class="product-meta">Pricing &amp; MOQ upon inquiry</div>
-            <div class="product-swatches">
-              <span class="swatch" style="background:#C2A06B"></span>
-              <span class="swatch" style="background:#FFFFFF"></span>
-              <span class="swatch" style="background:#1B1714"></span>
-            </div>
-            <div class="product-actions">
-              <a href="https://wa.me/8618869909808?text=Hi%20CHENGHUI%2C%20I%20am%20interested%20in%20LED%20Ring%20Vanity%20Mirror.%20Please%20send%20details." target="_blank" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.34A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.92 7.15l-1.2 5.66c-.1.44-.36.55-.74.34l-2.04-1.35-1.1 1.06c-.12.12-.25.22-.49.22l.17-2.4 3.77-3.4c.16-.15-.04-.23-.25-.08l-4.66 2.94-2-.63c-.44-.13-.45-.43.09-.64l7.86-3.04c.36-.13.68.09.53.62z"/></svg> WhatsApp</a>
-              <button class="btn btn-outline-dark quote-btn" data-product="LED Ring Vanity Mirror">Quote</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card" data-cat="color">
-          <div class="product-img"><img src="images/cosmetics.jpg" alt="Nude Lipstick Range" /></div>
-          <div class="product-body">
-            <div class="product-tag">Color</div>
-            <h3 class="product-name">Nude Lipstick Range</h3>
-            <div class="product-meta">Pricing &amp; MOQ upon inquiry</div>
-            <div class="product-swatches">
-              <span class="swatch" style="background:#D49BA3"></span>
-              <span class="swatch" style="background:#A65D5D"></span>
-              <span class="swatch" style="background:#C78B6E"></span>
-            </div>
-            <div class="product-actions">
-              <a href="https://wa.me/8618869909808?text=Hi%20CHENGHUI%2C%20I%20am%20interested%20in%20Nude%20Lipstick%20Range.%20Please%20send%20details." target="_blank" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.34A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.92 7.15l-1.2 5.66c-.1.44-.36.55-.74.34l-2.04-1.35-1.1 1.06c-.12.12-.25.22-.49.22l.17-2.4 3.77-3.4c.16-.15-.04-.23-.25-.08l-4.66 2.94-2-.63c-.44-.13-.45-.43.09-.64l7.86-3.04c.36-.13.68.09.53.62z"/></svg> WhatsApp</a>
-              <button class="btn btn-outline-dark quote-btn" data-product="Nude Lipstick Range">Quote</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card" data-cat="brushes">
-          <div class="product-img"><img src="images/brushes.jpg" alt="Professional Face Brush" /></div>
-          <div class="product-body">
-            <div class="product-tag">Brushes</div>
-            <h3 class="product-name">Professional Face Brush</h3>
-            <div class="product-meta">Pricing &amp; MOQ upon inquiry</div>
-            <div class="product-swatches">
-              <span class="swatch" style="background:#3E3026"></span>
-              <span class="swatch" style="background:#C2A06B"></span>
-              <span class="swatch" style="background:#B76E79"></span>
-            </div>
-            <div class="product-actions">
-              <a href="https://wa.me/8618869909808?text=Hi%20CHENGHUI%2C%20I%20am%20interested%20in%20Professional%20Face%20Brush.%20Please%20send%20details." target="_blank" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.34A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.92 7.15l-1.2 5.66c-.1.44-.36.55-.74.34l-2.04-1.35-1.1 1.06c-.12.12-.25.22-.49.22l.17-2.4 3.77-3.4c.16-.15-.04-.23-.25-.08l-4.66 2.94-2-.63c-.44-.13-.45-.43.09-.64l7.86-3.04c.36-.13.68.09.53.62z"/></svg> WhatsApp</a>
-              <button class="btn btn-outline-dark quote-btn" data-product="Professional Face Brush">Quote</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card" data-cat="mirrors">
-          <div class="product-img"><img src="images/mirror.jpg" alt="Portable Folding Mirror" /></div>
-          <div class="product-body">
-            <div class="product-tag">Mirrors</div>
-            <h3 class="product-name">Portable Folding Mirror</h3>
-            <div class="product-meta">Pricing &amp; MOQ upon inquiry</div>
-            <div class="product-swatches">
-              <span class="swatch" style="background:#FFFFFF"></span>
-              <span class="swatch" style="background:#B76E79"></span>
-              <span class="swatch" style="background:#1B1714"></span>
-            </div>
-            <div class="product-actions">
-              <a href="https://wa.me/8618869909808?text=Hi%20CHENGHUI%2C%20I%20am%20interested%20in%20Portable%20Folding%20Mirror.%20Please%20send%20details." target="_blank" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.34A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.92 7.15l-1.2 5.66c-.1.44-.36.55-.74.34l-2.04-1.35-1.1 1.06c-.12.12-.25.22-.49.22l.17-2.4 3.77-3.4c.16-.15-.04-.23-.25-.08l-4.66 2.94-2-.63c-.44-.13-.45-.43.09-.64l7.86-3.04c.36-.13.68.09.53.62z"/></svg> WhatsApp</a>
-              <button class="btn btn-outline-dark quote-btn" data-product="Portable Folding Mirror">Quote</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product-card" data-cat="color">
-          <div class="product-img"><img src="images/cosmetics.jpg" alt="Velvet Eyeshadow Palette" /></div>
-          <div class="product-body">
-            <div class="product-tag">Color</div>
-            <h3 class="product-name">Velvet Eyeshadow Palette</h3>
-            <div class="product-meta">Pricing &amp; MOQ upon inquiry</div>
-            <div class="product-swatches">
-              <span class="swatch" style="background:#A65D5D"></span>
-              <span class="swatch" style="background:#C78B6E"></span>
-              <span class="swatch" style="background:#D4AF37"></span>
-            </div>
-            <div class="product-actions">
-              <a href="https://wa.me/8618869909808?text=Hi%20CHENGHUI%2C%20I%20am%20interested%20in%20Velvet%20Eyeshadow%20Palette.%20Please%20send%20details." target="_blank" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.34A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.92 7.15l-1.2 5.66c-.1.44-.36.55-.74.34l-2.04-1.35-1.1 1.06c-.12.12-.25.22-.49.22l.17-2.4 3.77-3.4c.16-.15-.04-.23-.25-.08l-4.66 2.94-2-.63c-.44-.13-.45-.43.09-.64l7.86-3.04c.36-.13.68.09.53.62z"/></svg> WhatsApp</a>
-              <button class="btn btn-outline-dark quote-btn" data-product="Velvet Eyeshadow Palette">Quote</button>
-            </div>
-          </div>
-        </div>
-        <!-- Fragrance cards injected from products.js -->
-      </div>
+      <div class="product-grid" id="featuredGrid"></div>
     </div>
   </section>
 
@@ -1119,10 +1005,10 @@
         </div>
         <div class="footer-col">
           <h5>Products</h5>
-          <a href="#products">Makeup Brushes</a>
-          <a href="#products">LED Mirrors</a>
-          <a href="#products">Color Cosmetics</a>
-          <a href="#products">Catalog Download</a>
+          <a href="products.html?cat=brushes">Makeup Brushes</a>
+          <a href="products.html?cat=mirrors">LED Mirrors</a>
+          <a href="products.html?cat=color">Color Cosmetics</a>
+          <a href="products.html?cat=fragrance">Fragrance</a>
         </div>
         <div class="footer-col">
           <h5>Services</h5>
@@ -1164,18 +1050,19 @@
       document.querySelector('.hero').classList.add('loaded');
     });
 
-    // Render fragrance cards from shared data
-    (function renderFragrance(){
-      const grid = document.querySelector('.product-grid');
-      const list = window.FRAGRANCE_PRODUCTS || [];
-      if (!grid || !list.length) return;
+    // Render 4 featured products (one per category) on the homepage
+    (function renderFeatured(){
+      const grid = document.getElementById('featuredGrid');
+      const all = window.PRODUCTS || [];
+      if (!grid || !all.length) return;
       const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.34A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.92 7.15l-1.2 5.66c-.1.44-.36.55-.74.34l-2.04-1.35-1.1 1.06c-.12.12-.25.22-.49.22l.17-2.4 3.77-3.4c.16-.15-.04-.23-.25-.08l-4.66 2.94-2-.63c-.44-.13-.45-.43.09-.64l7.86-3.04c.36-.13.68.09.53.62z"/></svg>';
-      list.forEach(p => {
+      const featuredIds = ['rose-gold-10-piece-set','led-ring-vanity-mirror','nude-lipstick-range','signature-reed-diffuser'];
+      const picks = featuredIds.map(id => all.find(x => x.id === id)).filter(Boolean);
+      picks.forEach(p => {
         const url = 'product.html?id=' + encodeURIComponent(p.id);
         const waText = encodeURIComponent('Hi CHENGHUI, I am interested in ' + p.name + '. Please send details and wholesale pricing.');
         const card = document.createElement('div');
         card.className = 'product-card';
-        card.dataset.cat = 'fragrance';
         card.innerHTML =
           '<div class="product-img"><a href="' + url + '" aria-label="' + p.name + '"><img src="' + p.images[0] + '" alt="' + p.name + '" loading="lazy" /></a></div>' +
           '<div class="product-body">' +
@@ -1191,20 +1078,6 @@
         grid.appendChild(card);
       });
     })();
-
-    // Product filter
-    const pills = document.querySelectorAll('.filter-pill');
-    const cards = document.querySelectorAll('.product-card');
-    pills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        pills.forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        const filter = pill.dataset.filter;
-        cards.forEach(card => {
-          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'block' : 'none';
-        });
-      });
-    });
 
     // Quote buttons populate product in form
     document.querySelectorAll('.quote-btn').forEach(btn => {
@@ -1244,25 +1117,9 @@
       navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
     }
 
-    // Jump to a specific filter (nav Fragrance / category card)
-    function activateFilter(filter){
-      const target = document.querySelector('.filter-pill[data-filter="' + filter + '"]');
-      if (!target) return;
-      pills.forEach(p => p.classList.remove('active'));
-      target.classList.add('active');
-      cards.forEach(card => {
-        card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'block' : 'none';
-      });
-    }
-    document.querySelectorAll('[data-jump-filter]').forEach(el => {
-      el.addEventListener('click', () => activateFilter(el.dataset.jumpFilter));
-    });
-
     // Receive state from product.html
     (function fromProductPage(){
       try {
-        const jf = sessionStorage.getItem('jumpFilter');
-        if (jf) { activateFilter(jf); sessionStorage.removeItem('jumpFilter'); }
         const cp = sessionStorage.getItem('chosenProduct');
         if (cp) {
           const interest = document.getElementById('interest');
