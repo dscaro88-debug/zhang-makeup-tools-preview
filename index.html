@@ -97,6 +97,38 @@
       transition: width .25s var(--ease);
     }
     .nav-links a:hover::after { width: 100%; }
+
+    /* Products dropdown */
+    .nav-item { position: relative; display: flex; align-items: center; }
+    .nav-drop-toggle { display: inline-flex; align-items: center; gap: 7px; }
+    .nav-chev { width: 9px; height: 6px; transition: transform .25s var(--ease); }
+    .nav-item:hover .nav-chev { transform: rotate(180deg); }
+    .nav-dropdown-menu {
+      position: absolute; top: 100%; left: -22px;
+      min-width: 228px; padding: 12px 0;
+      background: var(--white); color: var(--ink);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow);
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      transition: opacity .22s var(--ease), transform .22s var(--ease), visibility .22s;
+      z-index: 1002;
+    }
+    .nav-dropdown-menu::before {
+      content: ''; position: absolute; top: -30px; left: 0; right: 0; height: 30px;
+    }
+    .nav-item:hover .nav-dropdown-menu,
+    .nav-item:focus-within .nav-dropdown-menu {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+    .nav-dropdown-menu a {
+      display: block; padding: 10px 24px; opacity: 1;
+      font-size: 12px; font-weight: 500; letter-spacing: .06em;
+      text-transform: none; white-space: nowrap;
+      transition: background .2s var(--ease), color .2s var(--ease);
+    }
+    .nav-dropdown-menu a::after { display: none; }
+    .nav-dropdown-menu a:hover { background: var(--cream-dark); color: var(--rose); opacity: 1; }
+
     .nav-cta {
       display: flex; align-items: center; gap: 16px;
     }
@@ -622,6 +654,20 @@
         color: var(--ink); border-bottom: 1px solid var(--hairline);
       }
       .nav-links a::after { display: none; }
+      .nav-item { display: block; }
+      .nav-chev { display: none; }
+      .nav-dropdown-menu {
+        position: static; opacity: 1; visibility: visible; transform: none;
+        min-width: 0; padding: 0 0 0 16px; margin: 0;
+        background: none; border: 0; box-shadow: none; transition: none;
+      }
+      .nav-dropdown-menu::before { display: none; }
+      .nav-dropdown-menu a {
+        padding: 11px 2px; font-size: 13.5px; letter-spacing: .02em;
+        border-bottom: 1px solid var(--hairline); color: var(--muted);
+      }
+      .nav-dropdown-menu a:last-child { border-bottom: 0; }
+      .nav-dropdown-menu a:hover { background: none; color: var(--rose); }
       .nav-cta .btn { width: auto; padding: 11px 18px; font-size: 11px; }
 
       .trust-grid { grid-template-columns: 1fr 1fr; gap: 26px; }
@@ -652,9 +698,17 @@
     <div class="container nav-inner">
       <a href="#" class="logo">CHENGHUI <span>Beauty</span></a>
       <div class="nav-links">
-        <a href="#products">Products</a>
-        <a href="#products" data-jump-filter="fragrance">Fragrance</a>
-        <a href="#services">OEM & ODM</a>
+        <div class="nav-item nav-dropdown">
+          <a href="#products" class="nav-drop-toggle">Products <svg class="nav-chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+          <div class="nav-dropdown-menu">
+            <a href="#products" data-jump-filter="all">All Products</a>
+            <a href="#products" data-jump-filter="brushes">Makeup Brushes</a>
+            <a href="#products" data-jump-filter="mirrors">Beauty Mirrors</a>
+            <a href="#products" data-jump-filter="color">Color Cosmetics</a>
+            <a href="#products" data-jump-filter="fragrance">Fragrance</a>
+          </div>
+        </div>
+        <a href="#services">OEM &amp; ODM</a>
         <a href="#why">Why Us</a>
         <a href="#inquiry">Inquiry</a>
       </div>
