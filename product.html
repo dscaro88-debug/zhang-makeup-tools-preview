@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details | CHENGHUI BEAUTY</title>
+  <style>
+    :root {
+      --cream: #FBF6F0;
+      --cream-dark: #F3EBE2;
+      --ink: #1B1714;
+      --ink-soft: #2F2823;
+      --rose: #B76E79;
+      --rose-soft: #D49BA3;
+      --blush: #EBD3CC;
+      --gold: #C2A06B;
+      --gold-light: #D9C09A;
+      --white: #FFFFFF;
+      --muted: #8A7E76;
+      --hairline: rgba(27,23,20,.10);
+      --shadow: 0 24px 60px rgba(27,23,20,.12);
+      --ease: cubic-bezier(.25,.1,.25,1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--cream); color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1,h2,h3,h4,h5,h6 { font-family: 'Playfair Display', Georgia, 'Songti SC', serif; margin: 0; font-weight: 500; line-height: 1.08; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    .container { width: 92%; max-width: 1320px; margin-inline: auto; }
+    .container-narrow { width: 92%; max-width: 1080px; margin-inline: auto; }
+
+    /* Announce & Nav */
+    .announce { background: var(--ink); color: var(--gold-light); text-align: center; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 9px 16px; }
+    .announce strong { color: var(--white); font-weight: 600; }
+    .nav { position: sticky; top: 0; z-index: 100; background: var(--cream); border-bottom: 1px solid var(--hairline); }
+    .nav.scrolled { background: rgba(251,246,240,.96); backdrop-filter: blur(10px); }
+    .nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-family: 'Playfair Display', Georgia, 'Songti SC', serif; font-size: 24px; font-weight: 600; letter-spacing: .02em; }
+    .logo span { font-weight: 300; font-style: italic; color: var(--rose); }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a { position: relative; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .8; transition: opacity .2s; }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 1px; background: var(--rose); transition: width .25s var(--ease); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta .btn { padding: 12px 22px; font-size: 11px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 15px 30px; transition: all .25s var(--ease); border: 1px solid transparent; }
+    .btn-gold { background: var(--gold); color: var(--white); }
+    .btn-gold:hover { background: var(--ink); }
+    .btn-outline-dark { border-color: var(--ink); color: var(--ink); background: transparent; }
+    .btn-outline-dark:hover { background: var(--ink); color: var(--white); }
+
+    /* Breadcrumb */
+    .breadcrumb { padding: 22px 0; font-size: 12px; color: var(--muted); letter-spacing: .04em; border-bottom: 1px solid var(--hairline); }
+    .breadcrumb a:hover { color: var(--rose); }
+    .breadcrumb span { margin: 0 10px; opacity: .5; }
+
+    /* Product detail */
+    .detail { padding: 56px 0 100px; }
+    .detail-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 72px; align-items: start; }
+    .gallery-main {
+      aspect-ratio: 1/1; background: var(--blush); overflow: hidden;
+      border: 1px solid var(--hairline);
+    }
+    .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-thumbs { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+    .gallery-thumbs button { width: 84px; height: 84px; padding: 0; border: 2px solid transparent; overflow: hidden; background: var(--blush); }
+    .gallery-thumbs button.active { border-color: var(--rose); }
+    .gallery-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+    .detail-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--rose); margin-bottom: 14px; }
+    .detail h1 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 18px; }
+    .detail-lead { font-size: 16px; line-height: 1.8; color: var(--muted); margin-bottom: 28px; }
+    .detail-price {
+      padding: 20px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+    .detail-price .label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .detail-price .value { font-family: 'Playfair Display', Georgia, 'Songti SC', serif; font-size: 24px; }
+    .detail-price .note { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .detail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .btn-wa { background: #25D366; color: var(--white); }
+    .btn-wa:hover { background: #1DA851; }
+    .btn-wa svg { width: 15px; height: 15px; }
+    .detail-reassure { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .detail-reassure span { display: inline-flex; align-items: center; gap: 7px; }
+    .detail-reassure svg { width: 15px; height: 15px; color: var(--rose); }
+
+    /* Specs */
+    .specs { padding: 88px 0; background: var(--cream-dark); }
+    .section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--rose); border-left: 2px solid var(--rose); padding-left: 12px; margin-bottom: 18px; }
+    .section-title { font-size: clamp(30px, 4vw, 46px); margin-bottom: 40px; }
+    .spec-table { width: 100%; border-collapse: collapse; background: var(--cream); border: 1px solid var(--hairline); }
+    .spec-table th, .spec-table td { padding: 18px 26px; text-align: left; font-size: 14px; border-bottom: 1px solid var(--hairline); }
+    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table th { width: 30%; font-weight: 700; letter-spacing: .04em; color: var(--ink); background: var(--white); }
+    .spec-table td { color: var(--muted); }
+
+    /* Related */
+    .related { padding: 96px 0; background: var(--cream); }
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .rel-card { background: var(--cream-dark); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+    .rel-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .rel-img { aspect-ratio: 1/1; overflow: hidden; background: var(--blush); }
+    .rel-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+    .rel-card:hover .rel-img img { transform: scale(1.05); }
+    .rel-body { padding: 18px 20px 22px; }
+    .rel-body .tag { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--rose); margin-bottom: 6px; }
+    .rel-body h4 { font-size: 18px; margin-bottom: 6px; }
+    .rel-body .meta { font-size: 12px; color: var(--muted); }
+
+    /* Footer */
+    .footer { background: var(--ink); color: rgba(255,255,255,.7); padding: 76px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 48px; margin-bottom: 60px; }
+    .footer-logo { font-family: 'Playfair Display', Georgia, 'Songti SC', serif; font-size: 28px; font-weight: 600; color: var(--white); margin-bottom: 18px; }
+    .footer-logo span { font-weight: 300; font-style: italic; color: var(--gold); }
+    .footer-about { font-size: 14px; line-height: 1.7; max-width: 300px; }
+    .footer-col h5 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--white); margin-bottom: 22px; }
+    .footer-col a { display: block; font-size: 14px; margin-bottom: 12px; transition: color .2s; }
+    .footer-col a:hover { color: var(--gold-light); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.12); font-size: 12px; letter-spacing: .08em; }
+
+    /* Floating WhatsApp */
+    .wa-float { position: fixed; right: 28px; bottom: 28px; width: 58px; height: 58px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(37,211,102,.35); z-index: 999; transition: transform .25s; }
+    .wa-float:hover { transform: scale(1.08); }
+    .wa-float svg { width: 28px; height: 28px; fill: var(--white); }
+    .wa-float::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #25D366; z-index: -1; animation: waPulse 2s ease-out infinite; }
+    @keyframes waPulse { 0% { transform: scale(1); opacity: .55; } 70% { transform: scale(1.85); opacity: 0; } 100% { transform: scale(1.85); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .wa-float::before { animation: none; } }
+
+    .menu-toggle { display: none; background: none; border: 0; color: inherit; padding: 8px; margin-left: 6px; cursor: pointer; line-height: 0; }
+    .menu-toggle svg { width: 24px; height: 24px; }
+
+    @media (max-width: 1024px) {
+      .detail-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .related-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-cta .btn-outline { display: none; }
+      .nav-links { position: fixed; top: 76px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--white); color: var(--ink); padding: 6px 22px 22px; box-shadow: 0 24px 40px rgba(27,23,20,.16); transform: translateY(-10px); opacity: 0; pointer-events: none; transition: opacity .22s var(--ease), transform .22s var(--ease); display: flex; z-index: 999; }
+      .nav-links.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+      .nav-links a { opacity: 1; padding: 15px 2px; font-size: 15px; color: var(--ink); border-bottom: 1px solid var(--hairline); }
+      .nav-links a::after { display: none; }
+      .nav-cta .btn { width: auto; padding: 11px 18px; font-size: 11px; }
+      .detail-grid { grid-template-columns: 1fr; gap: 36px; }
+      .detail { padding: 32px 0 72px; }
+      .specs, .related { padding: 60px 0; }
+      .related-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .wa-float { width: 52px; height: 52px; }
+      .wa-float svg { width: 24px; height: 24px; }
+      .announce { font-size: 11px; padding: 8px 16px; }
+      .spec-table th, .spec-table td { padding: 14px 16px; font-size: 13px; }
+    }
+    @media (max-width: 420px) { .detail-actions { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="announce">Factory-Direct Makeup Tools &amp; Fragrance · <strong>OEM / ODM Private Label</strong> · Quote in 24 Hours</div>
+
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">CHENGHUI <span>Beauty</span></a>
+      <div class="nav-links">
+        <a href="index.html#products">Products</a>
+        <a href="index.html#products" data-jump-filter="fragrance">Fragrance</a>
+        <a href="index.html#services">OEM & ODM</a>
+        <a href="index.html#why">Why Us</a>
+        <a href="index.html#inquiry">Inquiry</a>
+      </div>
+      <div class="nav-cta"><a href="index.html#inquiry" class="btn btn-gold">Request a Quote</a></div>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <div class="container">
+      <a href="index.html">Home</a><span>/</span><a href="index.html#products">Products</a><span>/</span><a href="index.html#products" data-jump-filter="fragrance">Fragrance</a><span>/</span><strong id="crumbName">Product</strong>
+    </div>
+  </div>
+
+  <section class="detail">
+    <div class="container detail-grid">
+      <div>
+        <div class="gallery-main"><img id="mainImg" src="" alt="" /></div>
+        <div class="gallery-thumbs" id="thumbs"></div>
+      </div>
+      <div>
+        <div class="detail-eyebrow" id="dTag">Fragrance</div>
+        <h1 id="dName">Product</h1>
+        <p class="detail-lead" id="dLead"></p>
+        <div class="detail-price">
+          <div class="label">Wholesale Pricing &amp; MOQ</div>
+          <div class="value">Upon Inquiry</div>
+          <div class="note">Tiered pricing based on order quantity. Private label &amp; custom scent supported.</div>
+        </div>
+        <div class="detail-actions">
+          <a id="dWa" href="#" target="_blank" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.34A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.92 7.15l-1.2 5.66c-.1.44-.36.55-.74.34l-2.04-1.35-1.1 1.06c-.12.12-.25.22-.49.22l.17-2.4 3.77-3.4c.16-.15-.04-.23-.25-.08l-4.66 2.94-2-.63c-.44-.13-.45-.43.09-.64l7.86-3.04c.36-.13.68.09.53.62z"/></svg> WhatsApp</a>
+          <button id="dQuote" class="btn btn-outline-dark">Get a Quote</button>
+        </div>
+        <div class="detail-reassure">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg> Private label available</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg> Custom scent &amp; packaging</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg> Worldwide shipping</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="specs">
+    <div class="container-narrow">
+      <div class="section-eyebrow">Specifications</div>
+      <h2 class="section-title">Product details</h2>
+      <table class="spec-table"><tbody id="specBody"></tbody></table>
+    </div>
+  </section>
+
+  <section class="related">
+    <div class="container">
+      <div class="section-eyebrow">Explore More</div>
+      <h2 class="section-title">More from the collection</h2>
+      <div class="related-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">CHENGHUI <span>Beauty</span></div>
+          <p class="footer-about">CHENGHUI Beauty Tools is a beauty supplier based at the Yiwu Global Digital Trade Center — the world's largest small-commodity trading hub. We specialize in makeup brushes, beauty mirrors, color cosmetics and fragrances for beauty brands and wholesalers worldwide.<br><br>Store 72725, 2/F, Gate 153, Market Zone 6, Yiwu Global Digital Trade Center, Yiwu, Zhejiang, China<br>Attn: Ms. Fang Zhang</p>
+        </div>
+        <div class="footer-col"><h5>Explore</h5><a href="index.html#products">Products</a><a href="index.html#services">OEM &amp; ODM</a><a href="index.html#why">Why Us</a><a href="index.html#inquiry">Inquiry</a></div>
+        <div class="footer-col"><h5>Contact</h5><a href="mailto:331637409@qq.com">Email: 331637409@qq.com</a><a href="tel:+8618869909808">Tel: +86 188 6990 9808</a><a href="https://wa.me/8618869909808" target="_blank">WhatsApp / WeChat: +86 188 6990 9808</a><a href="https://www.facebook.com/profile.php?id=61591917026565" target="_blank">Facebook: CHENGHUI Beauty</a></div>
+        <div class="footer-col"><h5>Follow</h5><a href="https://www.facebook.com/profile.php?id=61591917026565" target="_blank">Facebook</a><a href="https://wa.me/8618869909808" target="_blank">WhatsApp</a><a href="index.html#inquiry">Request a Quote</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 CHENGHUI Beauty Tools. All rights reserved.</span><span>Yiwu, Zhejiang, China</span></div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/8618869909808?text=Hi%20CHENGHUI%2C%20I%20would%20like%20to%20request%20a%20quote." target="_blank" class="wa-float" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.34A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.92 7.15l-1.2 5.66c-.1.44-.36.55-.74.34l-2.04-1.35-1.1 1.06c-.12.12-.25.22-.49.22l.17-2.4 3.77-3.4c.16-.15-.04-.23-.25-.08l-4.66 2.94-2-.63c-.44-.13-.45-.43.09-.64l7.86-3.04c.36-.13.68.09.53.62z"/></svg></a>
+
+  <script src="products.js"></script>
+  <script>
+    const list = window.FRAGRANCE_PRODUCTS || [];
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || list[0].id;
+    const p = list.find(x => x.id === id) || list[0];
+    document.title = p.name + ' | CHENGHUI BEAUTY';
+    document.getElementById('crumbName').textContent = p.name;
+    document.getElementById('dTag').textContent = p.tag;
+    document.getElementById('dName').textContent = p.name;
+    document.getElementById('dLead').textContent = p.lead;
+    document.getElementById('dWa').href = 'https://wa.me/8618869909808?text=' + encodeURIComponent('Hi CHENGHUI, I am interested in ' + p.name + '. Please send wholesale pricing and details.');
+
+    const mainImg = document.getElementById('mainImg');
+    const thumbs = document.getElementById('thumbs');
+    mainImg.src = p.images[0]; mainImg.alt = p.name;
+    p.images.forEach((src, i) => {
+      const b = document.createElement('button');
+      b.className = i === 0 ? 'active' : '';
+      b.innerHTML = '<img src="' + src + '" alt="' + p.name + ' view ' + (i+1) + '" loading="lazy" />';
+      b.addEventListener('click', () => {
+        mainImg.src = src;
+        thumbs.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      });
+      thumbs.appendChild(b);
+    });
+
+    const specBody = document.getElementById('specBody');
+    Object.entries(p.specs).forEach(([k,v]) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<th>' + k + '</th><td>' + v + '</td>';
+      specBody.appendChild(tr);
+    });
+
+    const relatedGrid = document.getElementById('relatedGrid');
+    list.filter(x => x.id !== p.id).slice(0,4).forEach(r => {
+      const url = 'product.html?id=' + encodeURIComponent(r.id);
+      const card = document.createElement('a');
+      card.className = 'rel-card'; card.href = url;
+      card.innerHTML = '<div class="rel-img"><img src="' + r.images[0] + '" alt="' + r.name + '" loading="lazy" /></div><div class="rel-body"><div class="tag">' + r.tag + '</div><h4>' + r.name + '</h4><div class="meta">' + r.meta + '</div></div>';
+      relatedGrid.appendChild(card);
+    });
+
+    document.getElementById('dQuote').addEventListener('click', () => {
+      try { sessionStorage.setItem('chosenProduct', p.name); } catch(e) {}
+      location.href = 'index.html#inquiry';
+    });
+
+    // Nav scroll & mobile menu
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const ICON_MENU = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
+    const ICON_CLOSE = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>';
+    if (menuToggle && navLinks) {
+      const closeMenu = () => { navLinks.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); menuToggle.innerHTML = ICON_MENU; };
+      menuToggle.addEventListener('click', () => { const open = navLinks.classList.toggle('open'); menuToggle.setAttribute('aria-expanded', open ? 'true':'false'); menuToggle.innerHTML = open ? ICON_CLOSE : ICON_MENU; });
+      navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    }
+    // Fragrance jump links point home with filter applied
+    document.querySelectorAll('[data-jump-filter]').forEach(el => {
+      el.addEventListener('click', () => { try { sessionStorage.setItem('jumpFilter', el.dataset.jumpFilter); } catch(e) {} });
+    });
+  </script>
+</body>
+</html>

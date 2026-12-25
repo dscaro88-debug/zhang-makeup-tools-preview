@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHENGHUI BEAUTY | Premium Makeup Tools Manufacturer · OEM & Private Label</title>
+  <title>CHENGHUI BEAUTY | Makeup Tools &amp; Fragrance Manufacturer · OEM &amp; Private Label</title>
   <style>
     :root {
       --cream: #FBF6F0;
@@ -218,8 +218,8 @@
     .categories { padding: 120px 0; background: var(--cream); }
     .cat-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 24px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
     }
     .cat-card {
       position: relative;
@@ -291,11 +291,22 @@
       overflow: hidden;
       background: var(--blush);
     }
+    .product-img a { display: block; width: 100%; height: 100%; }
     .product-img img {
       width: 100%; height: 100%; object-fit: cover;
       transition: transform .6s var(--ease);
     }
     .product-card:hover .product-img img { transform: scale(1.05); }
+    .product-name a { color: inherit; transition: color .2s; }
+    .product-name a:hover { color: var(--rose); }
+    .product-detail-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 16px;
+    }
+    .product-detail-link:hover { color: var(--ink); }
+    .product-detail-link svg { transition: transform .25s var(--ease); }
+    .product-detail-link:hover svg { transform: translateX(4px); }
     .product-body { padding: 26px 28px 30px; }
     .product-tag {
       font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
@@ -635,13 +646,14 @@
 </head>
 <body>
 
-  <div class="announce">Factory-Direct Makeup Tools · <strong>OEM / ODM Private Label</strong> · Quote in 24 Hours</div>
+  <div class="announce">Factory-Direct Makeup Tools &amp; Fragrance · <strong>OEM / ODM Private Label</strong> · Quote in 24 Hours</div>
 
   <nav class="nav" id="nav">
     <div class="container nav-inner">
       <a href="#" class="logo">CHENGHUI <span>Beauty</span></a>
       <div class="nav-links">
         <a href="#products">Products</a>
+        <a href="#products" data-jump-filter="fragrance">Fragrance</a>
         <a href="#services">OEM & ODM</a>
         <a href="#why">Why Us</a>
         <a href="#inquiry">Inquiry</a>
@@ -657,9 +669,9 @@
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-eyebrow">Premium Makeup Tools Manufacturer</div>
+      <div class="hero-eyebrow">Premium Makeup Tools &amp; Fragrance Manufacturer</div>
       <h1>Where <em>beautiful</em> looks begin.</h1>
-      <p class="hero-lead">Private-label makeup brushes, LED mirrors and cosmetics for beauty brands, salons and retailers. Designed in-house, manufactured at scale, delivered worldwide.</p>
+      <p class="hero-lead">Private-label makeup brushes, LED mirrors, color cosmetics and signature fragrances for beauty brands, salons and retailers. Designed in-house, manufactured at scale, delivered worldwide.</p>
       <div class="hero-actions">
         <a href="#products" class="btn btn-gold">Explore the Collection</a>
         <a href="#inquiry" class="btn btn-outline">Request a Quote</a>
@@ -692,7 +704,7 @@
     <div class="container">
       <div class="section-head">
         <div class="section-eyebrow">Our Collection</div>
-        <h2 class="section-title">Three essentials for every beauty brand.</h2>
+        <h2 class="section-title">Four essentials for every beauty brand.</h2>
         <p class="section-sub">Designed to feel premium on the shelf, perform beautifully in use, and ship efficiently to your warehouse.</p>
       </div>
       <div class="cat-grid">
@@ -720,6 +732,14 @@
             <span class="cat-link">View Collection <svg width="14" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5h11M9 2l3 3-3 3"/></svg></span>
           </div>
         </div>
+        <div class="cat-card" data-jump-filter="fragrance">
+          <img src="images/products/ladies-perfume-gift-set-1.jpg" alt="Fragrance" />
+          <div class="cat-card-overlay">
+            <h3>Fragrance</h3>
+            <p>Reed diffusers, perfumes, body mists and car scents with private-label packaging.</p>
+            <span class="cat-link">View Collection <svg width="14" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5h11M9 2l3 3-3 3"/></svg></span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -728,8 +748,8 @@
     <div class="container">
       <div class="section-head">
         <div class="section-eyebrow">Wholesale Catalog</div>
-        <h2 class="section-title">Best-selling tools, ready for your label.</h2>
-        <p class="section-sub">Browse reference styles with pricing and MOQ. All designs can be customized with your logo, color and packaging.</p>
+        <h2 class="section-title">Best-selling tools &amp; scents, ready for your label.</h2>
+        <p class="section-sub">Browse reference styles across makeup tools and fragrance. All designs support private label, custom scent and packaging; request a quote for pricing and MOQ.</p>
       </div>
 
       <div class="filter-bar">
@@ -737,6 +757,7 @@
         <button class="filter-pill" data-filter="brushes">Brushes</button>
         <button class="filter-pill" data-filter="mirrors">Mirrors</button>
         <button class="filter-pill" data-filter="color">Color</button>
+        <button class="filter-pill" data-filter="fragrance">Fragrance</button>
       </div>
 
       <div class="product-grid">
@@ -847,6 +868,7 @@
             </div>
           </div>
         </div>
+        <!-- Fragrance cards injected from products.js -->
       </div>
     </div>
   </section>
@@ -1015,6 +1037,7 @@
                 <option>Makeup Brushes</option>
                 <option>LED Makeup Mirrors</option>
                 <option>Color Cosmetics</option>
+                <option>Fragrance</option>
                 <option>Full Collection / Multiple Categories</option>
                 <option>Custom Development</option>
               </select>
@@ -1038,7 +1061,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-logo">CHENGHUI <span>Beauty</span></div>
-          <p class="footer-about">CHENGHUI Beauty Tools is a makeup tools supplier based at the Yiwu Global Digital Trade Center — the world's largest small-commodity trading hub. We specialize in makeup brushes, beauty mirrors and color cosmetics for beauty brands and wholesalers worldwide.<br><br>Store 72725, 2/F, Gate 153, Market Zone 6, Yiwu Global Digital Trade Center, Yiwu, Zhejiang, China<br>Attn: Ms. Fang Zhang</p>
+          <p class="footer-about">CHENGHUI Beauty Tools is a beauty supplier based at the Yiwu Global Digital Trade Center — the world's largest small-commodity trading hub. We specialize in makeup brushes, beauty mirrors, color cosmetics and fragrances for beauty brands and wholesalers worldwide.<br><br>Store 72725, 2/F, Gate 153, Market Zone 6, Yiwu Global Digital Trade Center, Yiwu, Zhejiang, China<br>Attn: Ms. Fang Zhang</p>
         </div>
         <div class="footer-col">
           <h5>Products</h5>
@@ -1074,6 +1097,7 @@
     <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.34A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.92 7.15l-1.2 5.66c-.1.44-.36.55-.74.34l-2.04-1.35-1.1 1.06c-.12.12-.25.22-.49.22l.17-2.4 3.77-3.4c.16-.15-.04-.23-.25-.08l-4.66 2.94-2-.63c-.44-.13-.45-.43.09-.64l7.86-3.04c.36-.13.68.09.53.62z"/></svg>
   </a>
 
+  <script src="products.js"></script>
   <script>
     // Nav scroll state
     const nav = document.getElementById('nav');
@@ -1085,6 +1109,34 @@
     document.addEventListener('DOMContentLoaded', () => {
       document.querySelector('.hero').classList.add('loaded');
     });
+
+    // Render fragrance cards from shared data
+    (function renderFragrance(){
+      const grid = document.querySelector('.product-grid');
+      const list = window.FRAGRANCE_PRODUCTS || [];
+      if (!grid || !list.length) return;
+      const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.09-1.34A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.92 7.15l-1.2 5.66c-.1.44-.36.55-.74.34l-2.04-1.35-1.1 1.06c-.12.12-.25.22-.49.22l.17-2.4 3.77-3.4c.16-.15-.04-.23-.25-.08l-4.66 2.94-2-.63c-.44-.13-.45-.43.09-.64l7.86-3.04c.36-.13.68.09.53.62z"/></svg>';
+      list.forEach(p => {
+        const url = 'product.html?id=' + encodeURIComponent(p.id);
+        const waText = encodeURIComponent('Hi CHENGHUI, I am interested in ' + p.name + '. Please send details and wholesale pricing.');
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.dataset.cat = 'fragrance';
+        card.innerHTML =
+          '<div class="product-img"><a href="' + url + '" aria-label="' + p.name + '"><img src="' + p.images[0] + '" alt="' + p.name + '" loading="lazy" /></a></div>' +
+          '<div class="product-body">' +
+            '<div class="product-tag">' + p.tag + '</div>' +
+            '<h3 class="product-name"><a href="' + url + '">' + p.name + '</a></h3>' +
+            '<div class="product-meta">' + p.meta + '</div>' +
+            '<a href="' + url + '" class="product-detail-link">View Details <svg width="14" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5h11M9 2l3 3-3 3"/></svg></a>' +
+            '<div class="product-actions">' +
+              '<a href="https://wa.me/8618869909808?text=' + waText + '" target="_blank" class="btn btn-wa">' + WA_ICON + ' WhatsApp</a>' +
+              '<button class="btn btn-outline-dark quote-btn" data-product="' + p.name + '">Quote</button>' +
+            '</div>' +
+          '</div>';
+        grid.appendChild(card);
+      });
+    })();
 
     // Product filter
     const pills = document.querySelectorAll('.filter-pill');
@@ -1137,6 +1189,37 @@
       });
       navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
     }
+
+    // Jump to a specific filter (nav Fragrance / category card)
+    function activateFilter(filter){
+      const target = document.querySelector('.filter-pill[data-filter="' + filter + '"]');
+      if (!target) return;
+      pills.forEach(p => p.classList.remove('active'));
+      target.classList.add('active');
+      cards.forEach(card => {
+        card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'block' : 'none';
+      });
+    }
+    document.querySelectorAll('[data-jump-filter]').forEach(el => {
+      el.addEventListener('click', () => activateFilter(el.dataset.jumpFilter));
+    });
+
+    // Receive state from product.html
+    (function fromProductPage(){
+      try {
+        const jf = sessionStorage.getItem('jumpFilter');
+        if (jf) { activateFilter(jf); sessionStorage.removeItem('jumpFilter'); }
+        const cp = sessionStorage.getItem('chosenProduct');
+        if (cp) {
+          const interest = document.getElementById('interest');
+          const message = document.getElementById('message');
+          if (interest) interest.value = 'Fragrance';
+          if (message) message.value = 'Hi, I would like a quote for: ' + cp + '.\n\n';
+          sessionStorage.removeItem('chosenProduct');
+          document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
+        }
+      } catch(e) {}
+    })();
   </script>
 </body>
 </html>
